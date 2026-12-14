@@ -20,8 +20,13 @@ import { timeline } from './timeline.js';
 import { paintPages } from './paper.js';
 import { Finale } from './finale.js';
 import { Bread } from './bread.js';
+import { applyLength } from './version.js';
 
 const stage = document.getElementById('stage');
+
+// ?minutes=10 leaves out the slides marked data-cut="10"; before the engine counts.
+applyLength(stage);
+
 const deck = new Deck(stage);
 
 // hook: the single global the rest of the system talks to.
@@ -210,7 +215,7 @@ bindKeys({
       presenterWindow.focus();
       return;
     }
-    presenterWindow = open('presenter.html', 'wwt-presenter', 'width=1200,height=800');
+    presenterWindow = open(`presenter.html${location.search}`, 'wwt-presenter', 'width=1200,height=800');
   },
 });
 

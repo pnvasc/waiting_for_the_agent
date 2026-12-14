@@ -172,8 +172,9 @@ function exposition(plan, cfg) {
   if (firstPrompt) events.push({ ...firstPrompt, at: t });
   t = x.prompt;
 
-  // The middle agent, if there is one: its first few notes, then its bell.
-  const voice = Math.min(1, cfg.pitch.voice_roots.length - 1);
+  // One agent (agent 1 by default, so the names enter in order): its first
+  // few notes, then its bell.
+  const voice = Math.min(x.voice ?? 0, cfg.pitch.voice_roots.length - 1);
   const work = plan.events.filter((e) => e.voice === voice && (e.kind === 'note' || e.kind === 'tick')).slice(0, 8);
   const bell = plan.events.find((e) => e.voice === voice && e.kind === 'bell');
   const room = x.agent * 0.65;

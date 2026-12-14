@@ -20,6 +20,7 @@ import * as history from './history.js';
 import * as polyphony from './polyphony.js';
 import * as bottleneck from './bottleneck.js';
 import * as godot from './godot.js';
+import * as ortho from './ortho.js';
 
 export const FIGURES = [
   { region: 'region-history', slide: 's3c', data: null, render: history.render },
@@ -30,6 +31,7 @@ export const FIGURES = [
     render: (c, d) => box.render(c, d, { mini: true, only: 'agent' }),
   },
   { region: 'region-cumulative-record', slide: 's7', data: 'checks', render: cumulative.render },
+  { region: 'region-ortho', slide: 's7c', data: null, render: ortho.render },
   { region: 'region-bottleneck', slide: 's9', data: null, render: bottleneck.render },
   { region: 'region-focus-timeline', slide: 's13', data: 'focus', render: focus.render },
   { region: 'region-godot', slide: 's14b', data: null, render: godot.render },

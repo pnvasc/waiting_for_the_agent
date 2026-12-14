@@ -1,6 +1,6 @@
-# Waiting time, waiting for time — slide deck
+# Waiting for the agent — slide deck
 
-A 24-slide HTML deck for Agentic Anonymous, KTH, ending in a 45-second piece
+A 17-slide (20-minute) HTML deck for Agentic Anonymous, KTH, ending in a 45-second piece
 of music and light. Vanilla HTML, CSS and ES modules;
 no framework, no build step, and no request beyond this directory at runtime.
 
@@ -14,6 +14,9 @@ Then open <http://localhost:8000/>. Press `F` for fullscreen; that first key
 press also unlocks the sound.
 
 `index.html?theme=night` opens straight into the dark variant.
+`index.html?minutes=10` is the 10-minute talk: 13 slides, leaving out every
+slide marked `data-cut="10"` (`s7b`, `s10`, `s12`, `s13b`). `P` opens the
+presenter with the same length. Options combine: `?minutes=10&theme=night`.
 `index.html#7` opens on the 7th slide; `#5.2` opens the 5th with two steps
 revealed. (The hash counts positions in the deck; the prose below names slides
 by their id, `s4`, `s16`, which is what the source uses.)
@@ -46,8 +49,9 @@ The elapsed clock starts on the **first advance**, not on page load.
   It is read from the list on the slide, so editing the list changes it.
 - **`s4`** plays two sessions together (25 s) on the piece's instruments,
   with a playhead crossing the staves.
-- **`s9`** runs the queue I make; **`s14b`** draws a line that never reaches
-  Godot. Both start over each time their slide comes up.
+- **`s9`** runs the queue I make (the slide is hidden for now); **`s14b`**
+  draws a line that never reaches Godot. Both start over each time their
+  slide comes up.
 - **`s7b`** and **`s17`** end on a blinking block cursor.
 - **`s16`** is the piece: three agents and me, scrolling past a playhead in
   `s4`'s notation, with my window switching glowing on the page.
@@ -71,6 +75,7 @@ js/main.js          wiring; nothing else knows about anything else
 js/keys.js          the whole key table, in one object
 js/clock.js         elapsed time, shared with the presenter
 js/sync.js          BroadcastChannel between the two windows
+js/version.js       ?minutes=10: which slides the short talk leaves out
 js/data.js          fetch + cache for /data
 js/paper.js         the old-book pages, one per slide, seeded by its id
 

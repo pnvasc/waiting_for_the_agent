@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waiting time, waiting for time</title>
+<title>Waiting for the agent</title>
 
 <!-- Everything is local. This page makes no network request of any kind. -->
 <link rel="stylesheet" href="css/deck.css">
@@ -11,7 +11,7 @@
 
 <!--
   ===========================================================================
-  Waiting time, waiting for time — Agentic Anonymous, KTH
+  Waiting for the agent — Agentic Anonymous, KTH
 
   This file is the whole content of the talk and the single source of truth
   for it: the presenter window parses this same file for its slides and its
@@ -25,6 +25,9 @@
                             module listens for 'step' and decides what appears.
     hidden                  the slide is left out of the deck (not shown, not
                             counted); remove the attribute to bring it back.
+    data-cut="10"           the slide is in the 20-minute talk but left out of
+                            the 10-minute one (index.html?minutes=10; see
+                            js/version.js).
 
   All on-slide text is verbatim, either from the essay "Waiting time, waiting
   for time" or from Paula's notes. [PAULA: …] marks text still to be written;
@@ -42,14 +45,14 @@
          is-current is in the markup so the title page is visible before any
          JavaScript runs. The engine re-applies it on every render anyway. -->
     <section class="slide is-current" id="s1" data-motion="human">
-      <h1 class="title">Waiting time, waiting for time</h1>
+      <h1 class="title">Waiting for the agent</h1>
       <div class="title-rule"></div>
       <p class="byline">
-        Paula Vasconcelos-Blomberg<br>
         <span class="venue">Agentic Anonymous, KTH</span>
       </p>
       <aside class="notes">
         <p>Let the room settle before starting.</p>
+        <p>Don't say anything. Press space</p>
       </aside>
     </section>
 
@@ -61,23 +64,26 @@
         <span class="time" id="minutes-since-prompt">[N]</span>
         <span id="minutes-word">minutes</span> since my last prompt.</p>
       <aside class="notes">
-        <p>The room will recognise this. Wait for the laugh.</p>
-        <p>The number is live: minutes since the last prompt in trace.jsonl,
-          counting up while you speak. A prompt sent now resets it to 0.</p>
+        <p>This is an AA meeting, so it is only appripriate that I introduce myself. Hi, my name 
+          is Paula, (...). </p>
+        <p>This will be an unusual presentation. Tonight I will be talking about the first person 
+          experience of working with AI agents, focusing especially on what nobody talks about: the gap of waiting.</p>
       </aside>
     </section>
 
     <!-- 3 ─ Thesis ------------------------------------------------------ -->
     <section class="slide" id="s3" data-motion="human">
-      <p class="statement">The parallels between making bread and AI agents
+      <p class="statement">The parallels between making bread and working with AI 
         are illuminating</p>
         <p></p>
       <p class="gloss ink">especially where they break.</p>
+      <p class="kicker">Both involve invisible agents</p>
       <aside class="notes">
-        <p>The essay's own phrasing: "the processes are analogous in ways that
-          make the differences illuminating".</p>
-        <p>Say what the talk will do: two narratives, then a box, then what
-          fills the waiting.</p>
+        <p>I will start by talking a bit about making bread. The parallels between making bread and working with AI are illuminating, especially where 
+          they break. Both involve me working with invisible agents, who then go off and do work by themselves, independent of me.
+        </p>
+        <p>But that's where the similarities end.</p>
+        <p>Listen to this.</p>
       </aside>
     </section>
 
@@ -88,6 +94,7 @@
          The id is s3b rather than a renumbering, so nothing that refers to
          s4…s17 (slides.css, figures/registry.js, main.js) has to change.    -->
     <section class="slide" id="s3b" data-motion="human">
+      <p class="kicker">Rhythm</p>
       <ol class="schedule">
         <li><span class="do">wake up levain</span><span class="wait">wait 12 hours</span></li>
         <li><span class="do">make dough and fold</span><span class="wait">wait half an hour</span></li>
@@ -98,7 +105,10 @@
         <li><span class="do">bake</span><span class="wait">wait 45 minutes</span></li>
       </ol>
       <aside class="notes">
-        <p>[PAULA: notes for the bread schedule]</p>
+        <p>The process of making bread is a very rhythmic one. I wake up the sourdough starter, and wait for a long time.</p>
+        <p>Then I make the dough, fold the dough, wait some more. Fold, wait, fold, wait. Each wait is pre-determined, it is known.</p>
+        <p>That releases me, so I can go and do something else, I can get engrossed in another activity, or relax and do nothing at all.</p>
+        <p>Now listen to this.</p>
       </aside>
     </section>
 
@@ -152,8 +162,7 @@
         </ol>
       </div>
       <aside class="notes">
-        <p>All at once, no presses. Read the words along the top left to right: it is the same sequence as before. Below, the history: agent 1 runs the whole way; agent 2 branches off and is merged back when I check it; agent 3 branches off and is still running at the end. Email, the report and Teams are short lanes that exist only while I am in them. The rings are the switches; the red numbers are seconds between activities, like the waits on the bread slide.</p>
-        <p>[PAULA: notes for the agent sequence]</p>
+
       </aside>
     </section>
 
@@ -163,47 +172,38 @@
          are the same events, written out on the same clock
          (js/figures/polyphony.js). S stops / replays.                   -->
     <section class="slide" id="s4" data-motion="human">
+      <p class="kicker">a-rhythm</p>
       <p class="statement">A cycle of this shape &mdash; with different
         combinations of checking, starting something, stopping &mdash;
         happened many times, more than I cared to count</p>
       <div class="region agent" id="region-score-scene"></div>
       <aside class="notes">
-        <p>Read the agent narrative from the essay: the thorough description,
-          the plan that takes more than a minute, staying for 30 seconds, the
-          second session in the browser, back to the first, still working,
-          another 15 seconds, a third tab. Then Teams, to avoid the
-          frustration of starting yet another thing.</p>
-        <p>The sound starts as the slide arrives (S stops it). Two sessions
-          from my hook trace.</p>
-        <p>Listen for the voices: the breathy tone is me, prompting. The bowed
-          notes are the agents at work, one per tool call, held for as long as
-          the call ran; the dry ticks are shell commands. Agent A low on the
-          left, agent B two octaves higher on the right. The bells are the
-          agents summoning me: handing the turn back, or waiting for my
-          permission. These are the instruments of the piece at the end.</p>
-        <p>Point at the staves: the same events, written out. Me and agent A
-          on top, me and agent B below. How little of it is me.</p>
+        <p>This is an hour long clip of a session of me working with two agents, compressed to 20 seconds. The different notes are me and Claude in conversation.</p>
+        <p>The process is a-rhythmic. I prompt Claude code,</p>
+        <p>wait 5 seconds, open another instance of Claude code, prompt with another task,</p>
+        <p>go back to the first instance, accept a suggestion,</p>    
+        <p>go back to the second, check the output, prompt something else,</p>
+        <p>wait 15 seconds, now both are busy, so I open a third instance and prompt another task.</p>
+        <p>A cycle of this shape, with different combinations of checking, starting something, stopping happened many times, more than I cared to count</p>
+        <p>It's exhausting, and I can't stop.</p>
       </aside>
     </section>
 
     <!-- 5 ─ The box -----------------------------------------------------
-         Four corners, one per keypress: bread, blood, Agent (abrupt), Hsieh.
+         Four corners, one per keypress: bread, blood, Hsieh, Agent (abrupt).
          The fifth press fades in the sentence above the box.              -->
     <section class="slide" id="s5" data-motion="human" data-steps="5">
       <p class="statement human" data-step="5">
         <span class="line">Shortness produces captivity.</span>
-        <span class="line">Illegibility produces scatter &amp; anxiety.</span>
+        <span class="line">Illegibility produces anxiety.</span>
       </p>
       <div class="region" id="region-box"></div>
       <aside class="notes">
-        <p>Two axes: how long the wait is, and how legible the process is.</p>
-        <p>Bread: long, and legible. You have a model, so you can set an alarm
-          and really leave.</p>
-        <p>Blood test results: long, and illegible. You have no model of the
-          process at all — but it is long enough to release you.</p>
-        <p>The agent: short, and illegible. The only corner with neither.</p>
-        <p>Hsieh punched a clock every hour for a year — each wait short, and
-          perfectly legible; you know exactly what is coming.</p>
+        <p>I made this plane defined by length on the x-axis and legibility on the y-axis. By legibility I mean how clear, knowable something is.</p>
+        <p>I put making bread at the top right quadrant; it is a long but legible process. I know what I'm supposed to do, what will happen next, when I'm needed.</p>
+        <p>Next, on the lower right quadrant, I put blood test. You go to the doctor, get your blood tested. They say "results ready in 2-4 days". You don't know when, but it's long enough that there's no other choice but to be released. You might be vigilant, but you are not captive. </p>
+        <p>On the top left quadrant I put performance artist Teching Hsieh, who punched a time clock every hour of every day for a whole year. He was a mess at the end, no wonder. He had maximum captivity with maximum legibility. </p>
+        <p>Finally, on the bottom left quadrant I put the agent. It is a process in short bursts, illegible. I prompt and I don't know how long it'll take until I need to do the next thing. It could be 10 seconds or 10 minutes, anywhere in between or beyond. I am the captive of an illegible process. I am vigilant, grasping, reaching.</p>
       </aside>
     </section>
 
@@ -227,7 +227,7 @@
     </section>
 
     <!-- 7 ─ Variable interval ------------------------------------------- -->
-    <section class="slide" id="s7" data-motion="agent">
+    <section class="slide" id="s7" data-motion="agent" hidden>
       <!-- The arrow is a machine mark, so it is set in the mono face rather
            than in a serif fallback that would sit heavier than the text. -->
       <p class="statement long">Variable interval <span class="mono">&rarr;</span>
@@ -244,15 +244,43 @@
 
     <!-- 7b ─ waiting --------------------------------------------------
          One word, in the machine's face. Appears on the frame.           -->
-    <section class="slide" id="s7b" data-motion="agent">
+    <section class="slide" id="s7b" data-cut="10" data-motion="agent">
       <p class="word mono">WAITING</p>
       <aside class="notes"></aside>
     </section>
 
+    <!-- 7c ─ Orthogonal timelines ----------------------------------------
+         The sentence runs along the clock, then turns: the activities sprout
+         timelines at right angles to it. "long time" is set wide, drawn out.
+         The words are edited here; figures/ortho.js lays them out.       -->
+    <section class="slide" id="s7c" data-motion="human">
+      <p class="kicker">Waiting · Boredom</p>
+      <div class="region" id="region-ortho">
+        <ol class="ortho">
+          <li>The strange thing about waiting for the AI is that it turns</li>
+          <li data-rule="short">a short time read on the clock</li>
+          <li>into a <span class="long">long time</span> felt in the body,</li>
+          <li>as if each new agent task I engage in while waiting</li>
+          <li data-turn="down">sprout their own timelines</li>
+          <li data-turn="right">which stretch out</li>
+          <li data-turn="up">in orthogonal directions.</li>
+        </ol>
+      </div>
+      <p class="ref">Martin Heidegger, <cite>The Fundamental Concepts of Metaphysics</cite>, 1929–30</p>
+      <aside class="notes">
+        <p>The philosopher Martin Heidegger, talked about the boredom of waiting; about how time stretches and becomes long when you are bored. He gives the example of waiting for a train and coming up with ways to pass time, like counting the trees.
+        <p>Boredom makes you want to pass time. But, unlike true boredom, where
+          we are left empty because things at hand offer nothing, the AI agent's waiting leaves no room for that: I am
+          over-solicited. </p>
+          <p>I pass the time of waiting for an agent by spinning up new agents, which creates more waiting. It's like each of these tasks spin off their own timelines that veer off in orthogonal directions, and I feel that instead of speeding up time I am multiplying time.</p>
+      </aside>
+    </section>
+
     <!-- 8 ─ Queuing ----------------------------------------------------- -->
-    <section class="slide" id="s8" data-motion="human">
+    <section class="slide" id="s8" data-motion="human" hidden>
       <p class="kicker">Waiting</p>
       <p class="statement short">queuing is the allocation of scarce access</p>
+      <p class="ref">Barry Schwartz, &ldquo;Queues, Priorities, and Social Process&rdquo;, 1978</p>
       <aside class="notes">
         <p>Barry Schwartz, "Queues, Priorities, and Social Process". Queues can
           be comprised of anything — from people to tasks.</p>
@@ -265,7 +293,7 @@
     </section>
 
     <!-- 9 ─ Bottleneck --------------------------------------------------- -->
-    <section class="slide" id="s9" data-motion="human">
+    <section class="slide" id="s9" data-motion="human" hidden>
       <p class="kicker">Waiting</p>
       <p class="statement long">I start new activities that create a queue
         where I am the bottleneck.</p>
@@ -291,20 +319,24 @@
     </section>
 
     <!-- 10 ─ Attention --------------------------------------------------- -->
-    <section class="slide" id="s10" data-motion="human">
+    <section class="slide" id="s10" data-cut="10" data-motion="human">
       <p class="kicker">What fills the time of waiting?</p>
       <p class="statement">Waiting degrades attention to the thing being
         waited for</p>
+      <p class="gloss">so we go do something else</p>
+      <p class="ref">Robert B. Miller, &ldquo;Response time in man-computer conversational transactions&rdquo;, 1968</p>
       <aside class="notes">
         <p>…and interferes with the cognitive processes responsible for
           problem-solving.</p>
       </aside>
     </section>
 
-    <!-- 11 ─ Fifteen seconds --------------------------------------------- -->
-    <section class="slide" id="s11" data-motion="human">
+    <!-- 11 ─ Fifteen seconds ---------------------------------------------
+         The statement, and under it a small line in the machine's face.   -->
+    <section class="slide" id="s11" data-motion="human" hidden>
       <p class="kicker rubric">15 s</p>
-      <p class="statement short">Fifteen seconds</p>
+      <p class="statement short">Fifteen seconds isn&rsquo;t worth it.</p>
+      <p class="machine mono">everything is too cheap. But does it make us more innovative?</p>
       <aside class="notes">
         <p>Robert B. Miller, 1968, "Response time in man-computer
           conversational transactions". Surprising that this was already being
@@ -313,14 +345,6 @@
           everything is "later". Past 15 seconds, attention to focused
           problem-solving degrades and diverts to other tasks. It also curbs
           exploration — long waits make us satisfied with the first result.</p>
-      </aside>
-    </section>
-
-    <!-- 11b ─ …isn't worth it -------------------------------------------- -->
-    <section class="slide" id="s11b" data-motion="human">
-      <p class="kicker rubric">15 s</p>
-      <p class="statement short">Fifteen seconds isn&rsquo;t worth it.</p>
-      <aside class="notes">
         <p>Miller's engineer wrote the program and is invested in its working.
           That is me running PhD simulations — the horror of a long run that
           ended in failure. With the agent the stakes are dislocated; there is
@@ -329,10 +353,11 @@
     </section>
 
     <!-- 12 ─ Achievability ------------------------------------------------ -->
-    <section class="slide" id="s12" data-motion="human">
+    <section class="slide" id="s12" data-cut="10" data-motion="human">
       <p class="kicker">What fills the time of waiting?</p>
       <p class="statement long">Achievability and goal-proximity bias the
         choice of the next course of action</p>
+      <p class="ref">Odmar Neumann, &ldquo;Beyond capacity: a functional view of attention&rdquo;, 1987; Alan Allport, &ldquo;Selection for action&rdquo;, 1987</p>
       <aside class="notes">
         <p>Neumann and Allport, "Beyond capacity: a functional view of
           attention". Attention is not a scarce resource to be rationed; it is
@@ -345,11 +370,13 @@
 
     <!-- 13 ─ Frictionless -------------------------------------------------
          The real focus log. Red marks only the 15 s reference.            -->
-    <section class="slide" id="s13" data-motion="agent">
+    <section class="slide" id="s13" data-motion="agent" data-cut="10">
       <p class="statement long">switching between different activities often
         requires just as much effort as continuing to do one and the same
         activity</p>
       <div class="region agent" id="region-focus-timeline"></div>
+      <p class="gloss small">but the different activity might bring a reward</p>
+      <p class="ref">Jelle Bruineberg, &ldquo;Adversarial inference: predictive minds in the attention economy&rdquo;, 2023</p>
       <aside class="notes">
         <p>Jelle Bruineberg, "Adversarial inference: predictive minds in the
           attention economy". "Adversarial" refers to platforms that model
@@ -363,7 +390,7 @@
 
     <!-- 13b ─ Because -----------------------------------------------------
          Two sentences that are one idea, one line of verse each.          -->
-    <section class="slide" id="s13b" data-motion="human">
+    <section class="slide" id="s13b" data-cut="10" data-motion="human">
       <p class="statement long">
         <span class="line">I stay on the computer because of the frictionless
           nature of digital environments.</span>
@@ -373,12 +400,32 @@
       <aside class="notes"></aside>
     </section>
 
+    <!-- 14b ─ Waiting for Godot ------------------------------------------ -->
+    <section class="slide" id="s14b" data-motion="human">
+      <p class="kicker">Delayed Techno Parousia</p>
+      <p class="statement">
+        <span class="line">Waiting for Godot&hellip;</span>
+        <span class="line">Godot never comes, and he can&rsquo;t ever come</span>
+      </p>
+      <div class="region" id="region-godot"></div>
+      <aside class="notes">
+        <p>The theater play Waiting for Godot has two characters waiting for said Godot who never comes.</p>
+        <p>And he can't ever come — the play would end.</p>
+        <p>We have been promised an AI Parousia, the day where AI will free us to work less by being more productive.</p>
+        <p>But that day will never come.</p> 
+        <p>The small acts, the little recursions, are what make the large
+          arrival impossible by perpetually postponing it. Relief never comes
+          because recursion has no in-built stop mechanism.</p>
+      </aside>
+    </section>
+
     <!-- 14 ─ Rest? -------------------------------------------------------- -->
-    <section class="slide" id="s14" data-motion="human">
-      <p class="kicker">Rest? No.</p>
+    <section class="slide" id="s14" data-motion="human" hidden>
+      <p class="kicker">Waiting for the agent... Idle? Rest? No.</p>
       <p class="statement long">a more tyrannical version of Taylor&rsquo;s
         manager has been internalized by me to such an extent that no one
         needs to oversee my use of time</p>
+      <p class="ref">Frederick Winslow Taylor, <cite>The Principles of Scientific Management</cite>, 1911</p>
       <aside class="notes">
         <p>Taylorism argued against worker-controlled idle time in favour of
           managerially controlled idle time — it prescribed rest as much as it
@@ -386,38 +433,6 @@
         <p>Looking at my malaise over a few idle seconds: this might have been
           one of the great achievements of productivity culture in the 20th
           century.</p>
-      </aside>
-    </section>
-
-    <!-- 14b ─ Waiting for Godot ------------------------------------------ -->
-    <section class="slide" id="s14b" data-motion="human">
-      <p class="kicker">Delayed Parousia</p>
-      <p class="statement">
-        <span class="line">Waiting for Godot&hellip;</span>
-        <span class="line">Godot never comes, and he can&rsquo;t ever come</span>
-      </p>
-      <div class="region" id="region-godot"></div>
-      <aside class="notes"></aside>
-    </section>
-
-    <!-- 15 ─ Delayed Parousia --------------------------------------------- -->
-    <section class="slide" id="s15" data-motion="human">
-      <p class="kicker">Delayed Parousia</p>
-      <p class="statement">The reward of finishing a task is
-        starting a new one.</p>
-      <p class="placeholder"> </p>
-      <aside class="notes">
-        <p>The promise: AI will make us productive and give us leisure, in
-          Russell's sense. It won't replace us, it will free us.</p>
-        <p>Godot never comes, and he can't ever come — the play would end.
-          Didi and Gogo are trapped in time, replaying the same sequences like
-          liturgy, the way the Church built daily ritual around the indefinite
-          wait for the Messiah.</p>
-        <p>The small acts, the little recursions, are what make the large
-          arrival impossible by perpetually postponing it. Relief never comes
-          because recursion has no in-built stop mechanism.</p>
-        <p>Once the ending is written, delete whichever of the two lines on
-          this slide is no longer wanted.</p>
       </aside>
     </section>
 
@@ -447,6 +462,16 @@
       <p class="gloss">You can find the essay on
         <span class="mono">vasconcelosblomberg.com</span><img class="mark"
         src="favicon-512.png" alt=""></p>
+      <!-- The essay's address as a QR code: 49 x 49 modules, error correction
+           M, made once with segno and pasted here, so nothing is fetched. It
+           encodes the essay's full address, not just the site's. The plate
+           behind it shows only at night, so the code is always dark on light.
+           https://www.vasconcelosblomberg.com/waiting-time-waiting-for-time-reflections-on-the-character-of-waiting-while-operating-an-ai-agent/ -->
+      <svg class="qr" viewBox="-4 -4 57 57" role="img"
+           aria-label="QR code for the essay Waiting time, waiting for time">
+        <rect class="plate" x="-4" y="-4" width="57" height="57"/>
+        <path d="M0 0.5h7m5 0h2m1 0h1m3 0h1m5 0h5m2 0h1m2 0h1m1 0h1m2 0h1m1 0h7m-49 1h1m5 0h1m2 0h1m1 0h1m4 0h4m1 0h3m4 0h1m1 0h11m1 0h1m5 0h1m-49 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h2m2 0h1m2 0h1m1 0h1m2 0h3m2 0h2m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m1 0h1m2 0h1m2 0h1m4 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h2m4 0h2m3 0h8m2 0h2m1 0h1m2 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-49 1h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h4m1 0h1m1 0h2m1 0h3m3 0h1m5 0h1m-49 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-41 1h1m4 0h1m1 0h2m1 0h3m1 0h1m3 0h3m1 0h5m2 0h1m-38 1h1m1 0h5m4 0h3m2 0h1m1 0h10m3 0h1m3 0h3m1 0h2m1 0h5m-47 1h3m2 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h3m3 0h1m2 0h1m1 0h2m1 0h2m1 0h1m-45 1h4m1 0h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m2 0h1m4 0h6m1 0h3m2 0h2m1 0h3m-48 1h1m3 0h1m2 0h3m1 0h1m1 0h7m4 0h5m2 0h1m7 0h1m2 0h3m1 0h2m-49 1h4m1 0h3m1 0h1m4 0h3m2 0h1m1 0h5m3 0h3m1 0h1m1 0h6m2 0h1m1 0h2m-47 1h1m2 0h3m3 0h1m2 0h3m1 0h1m4 0h1m1 0h1m1 0h1m3 0h2m4 0h1m1 0h1m4 0h2m1 0h1m1 0h1m-47 1h1m1 0h1m1 0h2m3 0h3m3 0h4m3 0h4m1 0h2m1 0h4m1 0h1m1 0h1m4 0h6m-48 1h1m1 0h1m1 0h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h1m3 0h2m3 0h1m6 0h2m1 0h2m2 0h1m3 0h1m-49 1h2m4 0h1m6 0h2m3 0h1m1 0h1m2 0h2m1 0h2m1 0h2m4 0h3m1 0h4m2 0h2m-45 1h1m4 0h1m3 0h2m2 0h1m1 0h3m1 0h1m3 0h1m4 0h1m4 0h3m3 0h4m2 0h1m-47 1h1m3 0h2m3 0h2m1 0h1m1 0h3m1 0h1m2 0h3m1 0h2m1 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m-46 1h2m5 0h1m1 0h4m3 0h2m6 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h5m2 0h2m-48 1h3m2 0h1m1 0h3m4 0h2m1 0h1m1 0h3m1 0h2m3 0h1m1 0h1m2 0h5m1 0h1m1 0h1m3 0h3m-45 1h2m1 0h2m1 0h1m2 0h2m1 0h1m2 0h1m3 0h1m3 0h1m1 0h4m2 0h2m4 0h4m2 0h1m-44 1h5m1 0h1m2 0h1m1 0h2m2 0h1m1 0h6m4 0h4m1 0h1m1 0h1m1 0h6m1 0h2m-45 1h1m3 0h2m2 0h1m3 0h3m1 0h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h2m1 0h1m3 0h1m-45 1h5m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h3m1 0h5m2 0h1m1 0h1m1 0h4m-46 1h1m1 0h1m3 0h2m3 0h1m3 0h1m1 0h1m2 0h1m3 0h1m2 0h2m1 0h1m2 0h3m1 0h2m3 0h1m1 0h1m-46 1h1m2 0h5m1 0h6m1 0h1m1 0h2m1 0h5m1 0h2m1 0h1m1 0h2m2 0h8m2 0h2m-47 1h2m5 0h1m4 0h1m4 0h2m2 0h3m1 0h4m1 0h1m2 0h1m2 0h1m1 0h1m6 0h2m-44 1h4m3 0h1m1 0h1m1 0h3m2 0h1m1 0h3m3 0h1m1 0h1m3 0h2m2 0h4m1 0h3m1 0h1m-49 1h1m3 0h1m2 0h2m2 0h5m1 0h1m1 0h4m1 0h2m2 0h4m3 0h3m1 0h1m1 0h1m1 0h1m1 0h1m-45 1h2m1 0h6m2 0h1m2 0h1m1 0h2m1 0h1m1 0h4m2 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h2m3 0h2m-49 1h1m2 0h3m1 0h2m1 0h1m1 0h1m2 0h6m3 0h4m1 0h1m4 0h1m9 0h1m-45 1h1m1 0h3m1 0h1m3 0h2m1 0h2m3 0h1m1 0h1m1 0h2m4 0h1m4 0h5m1 0h3m2 0h1m1 0h3m-40 1h3m2 0h1m8 0h2m1 0h4m1 0h2m2 0h3m1 0h3m-39 1h2m1 0h3m7 0h1m1 0h2m1 0h5m2 0h1m1 0h3m1 0h2m2 0h2m2 0h1m1 0h2m1 0h2m-47 1h4m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h2m3 0h1m-46 1h1m2 0h5m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m5 0h1m1 0h4m1 0h5m1 0h1m1 0h1m1 0h1m-46 1h2m2 0h3m1 0h1m2 0h2m1 0h3m1 0h6m2 0h3m5 0h1m1 0h1m2 0h2m1 0h2m-46 1h1m3 0h3m2 0h2m10 0h3m2 0h2m2 0h4m1 0h3m1 0h3m1 0h1m2 0h2m-48 1h3m4 0h2m1 0h4m2 0h1m1 0h1m1 0h1m1 0h2m1 0h5m1 0h1m4 0h1m2 0h1m2 0h2m2 0h1m-48 1h3m3 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h7m3 0h2m2 0h14m-40 1h6m3 0h2m3 0h1m3 0h1m2 0h3m1 0h1m1 0h3m2 0h1m3 0h1m1 0h1m-47 1h7m7 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3m2 0h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-49 1h1m5 0h1m1 0h2m1 0h3m5 0h4m3 0h3m1 0h1m1 0h2m6 0h1m3 0h1m2 0h1m-48 1h1m1 0h3m1 0h1m1 0h4m5 0h3m2 0h5m2 0h3m1 0h5m2 0h9m-49 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m6 0h1m2 0h3m1 0h5m3 0h1m1 0h2m2 0h2m3 0h1m-49 1h1m1 0h3m1 0h1m1 0h1m2 0h7m1 0h1m2 0h3m1 0h1m1 0h1m4 0h6m3 0h2m1 0h1m-46 1h1m5 0h1m2 0h4m2 0h4m2 0h1m3 0h2m3 0h1m1 0h1m5 0h1m2 0h2m5 0h1m-49 1h7m1 0h1m1 0h1m3 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m4 0h4"/>
+      </svg>
       <aside class="notes"></aside>
     </section>
 

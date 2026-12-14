@@ -69,19 +69,37 @@
 #s17 .gloss .mono { font-size: .86em; letter-spacing: .01em; color: var(--rubric); }
 /* The site's mark, after its address, about as tall as the text. */
 #s17 .gloss .mark { height: 1.4em; width: auto; margin-left: .25em; vertical-align: -.36em; }
+/* Under the address, the same address as a QR code, in ink (it is not a
+   time event, so not red). Its four-module quiet zone is pulled into the
+   margin so the code itself lines up with the text: 4/57 of 285px is 20px.
+   At night the ink turns light, and some phone cameras cannot read a light
+   code on dark, so there the code keeps the day's ink on a plate of the
+   day's paper. */
+#s17 .qr { width: 285px; height: 285px; margin: 36px 0 0 -20px; flex: none; }
+#s17 .qr path { fill: none; stroke: var(--ink); stroke-width: 1; shape-rendering: crispEdges; }
+#s17 .qr .plate { fill: none; }
+:root[data-theme='night'] #s17 .qr path { stroke: #17150f; }
+:root[data-theme='night'] #s17 .qr .plate { fill: var(--paper-day); }
+
+/* 7c — Orthogonal timelines. The sentence, laid out by figures/ortho.js:
+   along the clock, then turning at right angles. */
+#s7c { justify-content: flex-start; padding-top: 70px; }
+#s7c .kicker { margin-bottom: 40px; }
+#s7c #region-ortho { height: 700px; margin-top: 0; }
+#s7c .region > ol.ortho { display: none; }
+#s7c .region text.prose { font-family: var(--serif); font-size: 40px; letter-spacing: 0; fill: var(--ink); }
 
 /* 9 — Bottleneck. The sentence, and under it the queue I make, running. */
 #s9 #region-bottleneck { height: 380px; margin-top: 64px; }
 
-/* 11 — Fifteen seconds. The statement keeps the height of two lines (2 x its
-   line-height of 1.26), the height of 11b's "Fifteen seconds / isn't worth
-   it." Both slides then centre the same block, so the first line does not
-   move when 11b adds the second. */
-#s11 .statement { min-height: 2.52em; }
+/* 11 — Fifteen seconds. Under the statement, a small line in the machine's
+   face: a gloss typed rather than spoken. */
+#s11 .machine { font-size: 28px; color: var(--ink-2); margin: 48px 0 0; letter-spacing: 0; }
 
 /* 13 — Frictionless. The real log, given as much width as the stage has. */
 #s13 .statement { font-size: 40px; max-width: 46ch; }
 #s13 #region-focus-timeline { height: 360px; margin-top: 44px; }
+#s13 .gloss { margin-top: 28px; }
 
 /* 13b — Because. Two long sentences: a wider measure than .long, so each
    breaks once, in its own place, rather than three times. */
@@ -90,9 +108,6 @@
 /* 14b — Waiting for Godot. Wide enough that each line stays whole. */
 #s14b .statement { max-width: none; }
 #s14b #region-godot { height: 120px; margin-top: 90px; }
-
-/* 15 — Delayed Parousia. */
-#s15 .statement { max-width: 22ch; }
 
 /* 16 — The piece. Its score, full width, nothing else on the page. */
 #s16 { padding: 70px 56px; justify-content: center; }

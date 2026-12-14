@@ -175,6 +175,8 @@
   "exposition": {
     "_about": "Before the piece, each part alone: one prompt, one agent working and then summoning, one pulse of light. Then everything together.",
     "on": true,
+    "voice": 0,
+    "_voice": "which agent plays alone: 0 is agent 1 (low), 1 agent 2, 2 agent 3. Agent 1, so the agents first appear in order",
     "prompt": 2.5,
     "agent": 4.5,
     "light": 2.5,

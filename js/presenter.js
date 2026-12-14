@@ -19,6 +19,7 @@ import { createChannel } from './sync.js';
 import { Elapsed, tick } from './clock.js';
 import { drawFigures } from './figures/registry.js';
 import { dress } from './paper.js';
+import { applyLength } from './version.js';
 
 const elapsed = new Elapsed();
 tick(document.getElementById('p-elapsed'), elapsed);
@@ -43,6 +44,7 @@ const ready = fetch('index.html')
   .then((r) => r.text())
   .then((html) => {
     const doc = new DOMParser().parseFromString(html, 'text/html');
+    applyLength(doc);                                                    // the same length
     slides = [...doc.querySelectorAll('#stage .slide:not([hidden])')];   // as the deck
     ui.total.textContent = slides.length;
   })
