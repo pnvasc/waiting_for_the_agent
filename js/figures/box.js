@@ -1,5 +1,5 @@
 /* ===========================================================================
-   Slides 5 and 6 — the box.
+   Slides 5 to 5f, and 6 — the box.
 
    Two axes, four corners:
 
@@ -10,8 +10,11 @@
       illegible  └────────────────────────────────────────────────
                     short            Length             long
 
-   On slide 5 the corners appear one keypress at a time — bread, blood test,
-   Hsieh, and Agent last (abruptly, per the motion rule). On slide 6 the same
+   It is built over six slides, one corner a slide: s5 the empty plane, then
+   bread (s5b), blood test (s5c), Hsieh (s5d) and the Agent (s5e), and s5f
+   the whole box under its sentence. Each slide draws every corner up to its
+   own (`upto`), and only the newest one arrives: a human corner eases in,
+   the Agent is simply there (the motion rule). On slide 6 the same
    drawing returns small, with only the Agent corner on it and two leaders
    reaching to the two axes it fails on.
 
@@ -39,7 +42,8 @@ const MINI = {
   labelSize: 20, axisSize: 16, dot: 5.5,
 };
 
-/* Reveal order is set by `step`: bread, blood test, Hsieh, then Agent. */
+/* The order the corners arrive in, one slide each: bread, blood test, Hsieh,
+   then Agent. */
 const CORNERS = [
   { key: 'bread', step: 1, x: 1, y: 1, label: ['Making bread'] },
   { key: 'blood', step: 2, x: 1, y: 0, label: ['Blood test'] },
@@ -48,7 +52,9 @@ const CORNERS = [
 ];
 
 export function render(container, _data, options = {}) {
-  const { mini = false, only = null } = options;
+  // upto: draw the corners whose step is at most this (0: the bare plane).
+  // arrive: let the newest of them arrive as its slide comes up.
+  const { mini = false, only = null, upto = CORNERS.length, arrive = true } = options;
   const g0 = mini ? MINI : FULL;
   const { W, H, pad, inset } = g0;
 
@@ -95,16 +101,17 @@ export function render(container, _data, options = {}) {
 
   for (const corner of CORNERS) {
     if (only && corner.key !== only) continue;
+    if (!only && corner.step > upto) continue;
 
     const cx = cxOf(corner.x);
     const cy = cyOf(corner.y);
     const isAgent = corner.key === 'agent';
 
+    // The newest corner arrives (css/deck.css, .arrive). The agent's mark
+    // does not ease in; everything else fades.
+    const arriving = arrive && !only && corner.step === upto;
     const g = el('g', {
-      // Slide 5 reveals by step. On slide 6 there is nothing to reveal.
-      'data-step': mini ? null : corner.step,
-      // The agent's mark does not ease in. Everything else fades.
-      class: isAgent ? 'agent' : 'human',
+      class: `${isAgent ? 'agent' : 'human'}${arriving ? ' arrive' : ''}`,
     }, root);
 
     el('circle', { cx, cy, r: g0.dot, class: 'fill' }, g);
@@ -120,7 +127,7 @@ export function render(container, _data, options = {}) {
 
   /* --- slide 6: what the Agent corner is short of --------------------------
      Two dotted leaders from the agent mark down to "short" and across to
-     "illegible" — the two failures the end of slide 5 has just named. */
+     "illegible" — the two failures the end of slide 5f has just named. */
 
   if (only === 'agent') {
     const cx = cxOf(0);

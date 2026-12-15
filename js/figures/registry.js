@@ -25,7 +25,13 @@ import * as ortho from './ortho.js';
 export const FIGURES = [
   { region: 'region-history', slide: 's3c', data: null, render: history.render },
   { region: 'region-score-scene', slide: 's4', data: 'polyphony', render: polyphony.render },
-  { region: 'region-box', slide: 's5', data: null, render: box.render },
+  // The box, built a corner a slide (s5 to s5f): see box.js.
+  { region: 'region-box', slide: 's5', data: null, render: (c, d) => box.render(c, d, { upto: 0 }) },
+  { region: 'region-box-bread', slide: 's5b', data: null, render: (c, d) => box.render(c, d, { upto: 1 }) },
+  { region: 'region-box-blood', slide: 's5c', data: null, render: (c, d) => box.render(c, d, { upto: 2 }) },
+  { region: 'region-box-hsieh', slide: 's5d', data: null, render: (c, d) => box.render(c, d, { upto: 3 }) },
+  { region: 'region-box-agent', slide: 's5e', data: null, render: (c, d) => box.render(c, d, { upto: 4 }) },
+  { region: 'region-box-all', slide: 's5f', data: null, render: (c, d) => box.render(c, d, { upto: 4, arrive: false }) },
   {
     region: 'region-box-mini', slide: 's6', data: null,
     render: (c, d) => box.render(c, d, { mini: true, only: 'agent' }),

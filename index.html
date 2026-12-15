@@ -184,26 +184,63 @@
         <p>go back to the first instance, accept a suggestion,</p>    
         <p>go back to the second, check the output, prompt something else,</p>
         <p>wait 15 seconds, now both are busy, so I open a third instance and prompt another task.</p>
-        <p>A cycle of this shape, with different combinations of checking, starting something, stopping happened many times, more than I cared to count</p>
         <p>It's exhausting, and I can't stop.</p>
       </aside>
     </section>
 
-    <!-- 5 ─ The box -----------------------------------------------------
-         Four corners, one per keypress: bread, blood, Hsieh, Agent (abrupt).
-         The fifth press fades in the sentence above the box.              -->
-    <section class="slide" id="s5" data-motion="human" data-steps="5">
-      <p class="statement human" data-step="5">
+    <!-- 5 to 5f ─ The box ----------------------------------------------
+         Built over six slides, one corner a slide: the bare plane, then
+         bread, blood test, Hsieh and the Agent, then the sentence over the
+         whole box. figures/box.js draws each; only the newest corner arrives
+         (a human corner fades in, the Agent is simply there).
+         s5 fades in from the slide before. s5b to s5f continue its page
+         (data-page="s5": the same paper) and cut, data-motion="agent", so
+         the box never flickers between them: what changes is only the new
+         corner, which brings its own motion.                              -->
+    <section class="slide box" id="s5" data-motion="human">
+      <div class="region" id="region-box"></div>
+      <aside class="notes">
+        <p>This made me reflect on the nature of the structure of process and the character of the waiting gap.</p>
+        <p>I made this plane defined by length on the x-axis and legibility on the y-axis. By legibility I mean how clear, knowable something is.</p>
+      </aside>
+    </section>
+
+    <section class="slide box" id="s5b" data-page="s5" data-motion="agent">
+      <div class="region" id="region-box-bread"></div>
+      <aside class="notes">
+        <p>I put making bread at the top right quadrant; it is a long but legible process. I know what I'm supposed to do, what will happen next, when I'm needed.</p>
+      </aside>
+    </section>
+
+    <section class="slide box" id="s5c" data-page="s5" data-motion="agent">
+      <div class="region" id="region-box-blood"></div>
+      <aside class="notes">
+        <p>Next, on the lower right quadrant, I put blood test. You go to the doctor, get your blood tested. They say "results ready in 2-4 days". You don't know when, but it's long enough that there's no other choice but to be released. You might be vigilant, but you are not captive. </p>
+      </aside>
+    </section>
+
+    <section class="slide box" id="s5d" data-page="s5" data-motion="agent">
+      <div class="region" id="region-box-hsieh"></div>
+      <aside class="notes">
+        <p>On the top left quadrant I put performance artist Teching Hsieh, who punched a time clock every hour of every day for a whole year. He was a mess at the end, no wonder. He had maximum captivity with maximum legibility. </p>
+      </aside>
+    </section>
+
+    <section class="slide box" id="s5e" data-page="s5" data-motion="agent">
+      <div class="region" id="region-box-agent"></div>
+      <aside class="notes">
+        <p>Finally, on the bottom left quadrant I put the agent. It is a process in short bursts, illegible. I prompt and I don't know how long it'll take until I need to do the next thing. It could be 10 seconds or 10 minutes, anywhere in between or beyond. I am the captive of an illegible process. I am vigilant, grasping, reaching.</p>
+      </aside>
+    </section>
+
+    <section class="slide box" id="s5f" data-page="s5" data-motion="agent">
+      <p class="statement human arrive">
         <span class="line">Shortness produces captivity.</span>
         <span class="line">Illegibility produces anxiety.</span>
       </p>
-      <div class="region" id="region-box"></div>
+      <div class="region" id="region-box-all"></div>
       <aside class="notes">
-        <p>I made this plane defined by length on the x-axis and legibility on the y-axis. By legibility I mean how clear, knowable something is.</p>
-        <p>I put making bread at the top right quadrant; it is a long but legible process. I know what I'm supposed to do, what will happen next, when I'm needed.</p>
-        <p>Next, on the lower right quadrant, I put blood test. You go to the doctor, get your blood tested. They say "results ready in 2-4 days". You don't know when, but it's long enough that there's no other choice but to be released. You might be vigilant, but you are not captive. </p>
-        <p>On the top left quadrant I put performance artist Teching Hsieh, who punched a time clock every hour of every day for a whole year. He was a mess at the end, no wonder. He had maximum captivity with maximum legibility. </p>
-        <p>Finally, on the bottom left quadrant I put the agent. It is a process in short bursts, illegible. I prompt and I don't know how long it'll take until I need to do the next thing. It could be 10 seconds or 10 minutes, anywhere in between or beyond. I am the captive of an illegible process. I am vigilant, grasping, reaching.</p>
+        <p>Shortness produces captivity. Illegibility produces anxiety.</p>
       </aside>
     </section>
 
@@ -214,15 +251,7 @@
         <p class="caption">The agent gets both.</p>
       </div>
       <aside class="notes">
-        <p>From the essay: "The wait is too short to leave. And being of
-          unknown length makes it too expensive."</p>
-        <p>Even an indeterminate wait that is known to be long releases me. I
-          can log off. Here I have to stay reachable — so whatever I fill the
-          time with has to be easy to abandon, which means it can't be worth
-          entering fully.</p>
-        <p>Heidegger: the hammer withdraws while it hammers. Here the waiting
-          is constitutive of the tool's operation, and it is the waiting that
-          makes the work break down into view.</p>
+        <p>The agent gets both.</p>
       </aside>
     </section>
 
@@ -313,9 +342,12 @@
     <!-- 9b ─ Occasions for waiting ----------------------------------- -->
     <section class="slide" id="s9b" data-motion="human">
       <p class="kicker">Waiting</p>
-      <p class="statement long">in waiting, I create new occasions for
+      <p class="statement long">in waiting, I create new opportunities for
         waiting</p>
-      <aside class="notes"></aside>
+      <aside class="notes">
+        <p>in waiting, I create new opportunities for
+        waiting</p>
+      </aside>
     </section>
 
     <!-- 10 ─ Attention --------------------------------------------------- -->
@@ -413,6 +445,7 @@
         <p>And he can't ever come — the play would end.</p>
         <p>We have been promised an AI Parousia, the day where AI will free us to work less by being more productive.</p>
         <p>But that day will never come.</p> 
+        <p>Instead, we are working ourselves more and more.</p>
         <p>The small acts, the little recursions, are what make the large
           arrival impossible by perpetually postponing it. Relief never comes
           because recursion has no in-built stop mechanism.</p>
@@ -440,18 +473,7 @@
     <section class="slide" id="s16" data-motion="agent">
       <div class="region full agent" id="region-piece"></div>
       <aside class="notes">
-        <p>It starts by itself as the slide arrives. S stops it (and S again
-          plays it from the start), M mutes the sound. Leaving the slide fades
-          it out. 45 seconds.</p>
-        <p>Three agents and me. Agent 1 low, agent 2 in the middle, agent 3
-          high; they come in five seconds apart and stop at different
-          times.</p>
-        <p>The same instruments as slide 4: my prompts the breathy tone, the
-          agents' tool calls bowed notes, shell commands ticks, every summons a
-          bell. What is new is the third agent, and the light.</p>
-        <p>The light is my window switching: each switch a glow somewhere on
-          the page. The music is what I was waiting on; the light is what I
-          did while I waited.</p>
+        
       </aside>
     </section>
 

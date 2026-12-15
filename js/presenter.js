@@ -18,7 +18,7 @@ import { bindKeys } from './keys.js';
 import { createChannel } from './sync.js';
 import { Elapsed, tick } from './clock.js';
 import { drawFigures } from './figures/registry.js';
-import { dress } from './paper.js';
+import { dress, pageIndex } from './paper.js';
 import { applyLength } from './version.js';
 
 const elapsed = new Elapsed();
@@ -83,7 +83,7 @@ function showPreview(stageEl, slide, stepIndex) {
 
   stageEl.appendChild(clone);
   fitPreview(stageEl);
-  dress(clone, slides.indexOf(slide));        // the same page the room sees
+  dress(clone, pageIndex(slides, slides.indexOf(slide)));   // the same page the room sees
 
   // Draw this slide's figures into the clone, from the same table the deck
   // uses, so the preview really is what the room is looking at. Figures that

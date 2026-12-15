@@ -1,6 +1,6 @@
 # Waiting for the agent — slide deck
 
-A 17-slide (20-minute) HTML deck for Agentic Anonymous, KTH, ending in a 45-second piece
+A 22-slide (20-minute) HTML deck for Agentic Anonymous, KTH, ending in a 45-second piece
 of music and light. Vanilla HTML, CSS and ES modules;
 no framework, no build step, and no request beyond this directory at runtime.
 
@@ -14,7 +14,7 @@ Then open <http://localhost:8000/>. Press `F` for fullscreen; that first key
 press also unlocks the sound.
 
 `index.html?theme=night` opens straight into the dark variant.
-`index.html?minutes=10` is the 10-minute talk: 13 slides, leaving out every
+`index.html?minutes=10` is the 10-minute talk: 18 slides, leaving out every
 slide marked `data-cut="10"` (`s7b`, `s10`, `s12`, `s13b`). `P` opens the
 presenter with the same length. Options combine: `?minutes=10&theme=night`.
 `index.html#7` opens on the 7th slide; `#5.2` opens the 5th with two steps
@@ -55,6 +55,8 @@ The elapsed clock starts on the **first advance**, not on page load.
 - **`s7b`** and **`s17`** end on a blinking block cursor.
 - **`s16`** is the piece: three agents and me, scrolling past a playhead in
   `s4`'s notation, with my window switching glowing on the page.
+  When it has played to the end, the deck moves on to `s17` by itself
+  (`S` stops it without moving on).
 - Every slide is its own old-book page, painted in code (`js/paper.js`).
 
 With the system's *reduce motion* setting on, the animations are drawn still,

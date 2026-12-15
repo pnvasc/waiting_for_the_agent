@@ -123,6 +123,13 @@ const finale = finaleSlide ? new Finale(finaleSlide, deck.slides.indexOf(finaleS
 // hook: window.piece is the player, once it exists (see finale.js)
 Object.defineProperty(window, 'piece', { get: () => finale?.player ?? null });
 
+// When the piece has played to its end and its last bells have rung out, the
+// deck goes on to the next slide by itself (THANK YOU). Only a piece that
+// ends on its own does this: S stops it without moving on.
+finale?.ready.then((player) => player.on('end', () => {
+  if (deck.state.id === FINALE_SLIDE) deck.next();
+}));
+
 /* The bread slide's schedule, played in strict time (bread.js): it starts
    as the slide arrives, like s4. */
 const BREAD_SLIDE = 's3b';

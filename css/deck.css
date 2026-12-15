@@ -136,6 +136,13 @@ body {
 .human { transition: opacity var(--fade); }
 .agent { transition: none !important; }
 
+/* Something new on a page that otherwise stays as it was (the box, s5b to
+   s5f): the slide cuts in, so the page does not flicker, and only the new
+   thing arrives, by its own motion: a human thing eases in as its slide comes
+   up; an agent's is simply there. */
+.slide.is-current .arrive.human { animation: arrive var(--fade) both; }
+@keyframes arrive { from { opacity: 0; } }
+
 /* Steps start hidden and are revealed one keypress at a time. Visibility is
    kept off the transition for .agent so it cannot smear. */
 [data-step] { opacity: 0; }

@@ -23,6 +23,11 @@
 
      paintPages(slides)           // the deck: every slide, the current one first
      pageFor(slide, index)        // a promise of the page's image URL
+     pageIndex(slides, i)         // where slide i's page is in the deck
+
+   A slide with data-page="s5" is not a new page: it continues the page of
+   slide s5, the same paper and the same gutter, so a figure that is built up
+   over several slides (the box, s5 to s5f) stays on one sheet.
    =========================================================================== */
 
 export const PAPER = {
@@ -225,13 +230,14 @@ const toneCache = new Map();
 /* A promise of the URL of this slide's page. The same slide, at the same
    place in the deck, always gets the same page. */
 export function pageFor(slide, index) {
-  const key = `${slide.id}:${index}`;
+  const page = slide.dataset.page || slide.id;
+  const key = `${page}:${index}`;
   if (!cache.has(key)) {
     const paperHex = getComputedStyle(document.documentElement).getPropertyValue('--paper-day').trim() || '#efe5cf';
     const canvas = document.createElement('canvas');
     canvas.width = PW;
     canvas.height = PH;
-    toneCache.set(key, paint(canvas, slide.id || String(index), index, paperHex));
+    toneCache.set(key, paint(canvas, page || String(index), index, paperHex));
     cache.set(key, new Promise((resolve) => {
       canvas.toBlob((blob) => resolve(URL.createObjectURL(blob)), 'image/png');
     }));
@@ -243,7 +249,17 @@ export function pageFor(slide, index) {
    painting the page first if it has not been. */
 export function pageTones(slide, index) {
   pageFor(slide, index);
-  return toneCache.get(`${slide.id}:${index}`);
+  return toneCache.get(`${slide.dataset.page || slide.id}:${index}`);
+}
+
+/* The place in `slides` of the page slide i is on: its own, or, with
+   data-page, that of the slide whose page it continues. The page's place
+   decides which side its gutter is on. */
+export function pageIndex(slides, i) {
+  const page = slides[i]?.dataset.page;
+  if (!page) return i;
+  const owner = slides.findIndex((s) => s.id === page);
+  return owner === -1 ? i : owner;
 }
 
 export async function dress(slide, index) {
@@ -258,7 +274,7 @@ export function paintPages(slides, current = 0) {
   const next = () => {
     const i = order.shift();
     if (i === undefined) return;
-    dress(slides[i], i).then(() => idle(next));
+    dress(slides[i], pageIndex(slides, i)).then(() => idle(next));
   };
   next();
 }

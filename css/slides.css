@@ -23,13 +23,13 @@
 #s4 .statement { font-size: 40px; max-width: 38ch; }
 #s4 #region-score-scene { height: 382px; margin-top: 44px; }
 
-/* 5 — The box. After the four corners, one more press fades in what the box
-   says, above it. The sentence's space is held from the start, so the box
-   does not move when it arrives. The two sentences are one idea: one line
-   each, no list. */
-#s5 { justify-content: flex-start; padding: 70px 150px; }
-#s5 .statement { font-size: 44px; max-width: 34ch; }
-#s5 #region-box { flex: 1; min-height: 0; margin-top: 28px; }
+/* 5 to 5f — The box, built over six slides (.box). The box has one size and
+   sits at the foot of the page on all six, so it does not move from slide to
+   slide; on s5f what the box says arrives in the space above it. The two
+   sentences are one idea: one line each, no list. */
+.slide.box { justify-content: flex-end; padding: 70px 150px; }
+.slide.box .statement { font-size: 44px; max-width: 34ch; }
+.slide.box .region { flex: none; height: 606px; margin-top: 28px; }
 
 /* 6 — The box returns, with only the Agent corner on it. Its container is
    the mini geometry in box.js (480 x 430) at exactly 1.4x, so the drawing
