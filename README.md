@@ -94,7 +94,7 @@ js/figures/*.js         one module per drawing; each is render(el, data)
 js/figures/loop.js      the clock for animated figures: runs only while shown
 
 fonts/              EB Garamond + IBM Plex Mono, woff2, local
-data/               not in the repository (see below)
+data/               derived data the figures and the piece read (see below)
 ```
 
 ## The piece
@@ -148,11 +148,12 @@ Every intended extension point is marked `// hook:` in the source.
 
 ## Data
 
-The deck reads its data from files that are **not in this repository**:
-`trace.jsonl` (written by the hooks in `.claude/settings.json`), `focus.jsonl`
-(written by `focus-logger.sh`), and the files under `data/`. They are listed
-in `.gitignore`. Without them the deck still runs; the figures and pieces that
-need them show an empty state or stay silent.
+The deck reads its data from `trace.jsonl` (written by the hooks in
+`.claude/settings.json`), `focus.jsonl` (written by `focus-logger.sh`), and the
+files under `data/`. The two logs are **not in this repository** (they are in
+`.gitignore`; the trace holds the prompts themselves). The files under `data/`
+are committed: they hold only timestamps, session ids and app names, and the
+deck online needs them. Without the trace, slide 2 reads "[N] minutes".
 
 | file | used by |
 |---|---|

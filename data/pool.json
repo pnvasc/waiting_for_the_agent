@@ -1,0 +1,77 @@
+{
+  "built": "2026-09-28T23:11:58",
+  "stretches": [
+    {
+      "id": "2026-09-27T2158-d4187569",
+      "file": "stretches/2026-09-27T2158-d4187569.json",
+      "session": "d4187569-c7ee-4bdf-a9fe-b4630e1c5148",
+      "start": "2026-09-27T21:58:23",
+      "duration": 1283.0,
+      "counts": {
+        "notes": 47,
+        "summons": 7,
+        "prompts": 6
+      }
+    },
+    {
+      "id": "2026-09-28T2159-d4187569",
+      "file": "stretches/2026-09-28T2159-d4187569.json",
+      "session": "d4187569-c7ee-4bdf-a9fe-b4630e1c5148",
+      "start": "2026-09-28T21:59:28",
+      "duration": 1088.3,
+      "counts": {
+        "notes": 32,
+        "summons": 7,
+        "prompts": 6
+      }
+    },
+    {
+      "id": "2026-09-23T2244-d4187569",
+      "file": "stretches/2026-09-23T2244-d4187569.json",
+      "session": "d4187569-c7ee-4bdf-a9fe-b4630e1c5148",
+      "start": "2026-09-23T22:44:04",
+      "duration": 1125.0,
+      "counts": {
+        "notes": 31,
+        "summons": 7,
+        "prompts": 6
+      }
+    },
+    {
+      "id": "2026-09-28T2245-d4187569",
+      "file": "stretches/2026-09-28T2245-d4187569.json",
+      "session": "d4187569-c7ee-4bdf-a9fe-b4630e1c5148",
+      "start": "2026-09-28T22:45:12",
+      "duration": 1326.3,
+      "counts": {
+        "notes": 24,
+        "summons": 6,
+        "prompts": 7
+      }
+    },
+    {
+      "id": "2026-09-23T1429-d4187569",
+      "file": "stretches/2026-09-23T1429-d4187569.json",
+      "session": "d4187569-c7ee-4bdf-a9fe-b4630e1c5148",
+      "start": "2026-09-23T14:29:08",
+      "duration": 1498.4,
+      "counts": {
+        "notes": 23,
+        "summons": 6,
+        "prompts": 6
+      }
+    },
+    {
+      "id": "2026-09-27T2051-d4187569",
+      "file": "stretches/2026-09-27T2051-d4187569.json",
+      "session": "d4187569-c7ee-4bdf-a9fe-b4630e1c5148",
+      "start": "2026-09-27T20:51:41",
+      "duration": 1337.1,
+      "counts": {
+        "notes": 13,
+        "summons": 6,
+        "prompts": 6
+      }
+    }
+  ]
+}

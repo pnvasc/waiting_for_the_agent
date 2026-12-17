@@ -8,13 +8,13 @@
 __pycache__/
 *.pyc
 
-# Local files: the logs, what the deck reads, and the tools that read them.
-# They stay on this machine and are not part of the repository.
+# Local files: the raw logs (trace.jsonl holds the prompts themselves) and the
+# tools that read them. They stay on this machine. data/ is committed: it holds
+# only timestamps, session ids and app names, and the online deck needs it.
 trace.jsonl
 focus.jsonl
 focus.png
 focus-dark.png
-data/
 piece.build.json
 tools/
 trace2poly.py

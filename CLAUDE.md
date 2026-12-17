@@ -26,9 +26,11 @@ python3 -m http.server 8000      # then open http://localhost:8000/
 
 ## Data pipeline (local only)
 
-`trace.jsonl`, `focus.jsonl`, `data/`, `tools/`, `piece.build.json` and the Python scripts at the
-root are **gitignored** and never committed. The deck runs without them (figures show empty
-states).
+`trace.jsonl`, `focus.jsonl`, `tools/`, `piece.build.json` and the Python scripts at the root are
+**gitignored** and never committed; `trace.jsonl` holds the prompts' text. `data/` **is
+committed** (timestamps, session ids and app names only) so the deck on GitHub Pages runs
+complete; check that no prompt text reaches it before committing a rebuild. Online, `s2`
+shows "[N]" because there is no trace.
 
 - `.claude/settings.json` hooks append every prompt, stop, notification and tool call to
   `trace.jsonl`. **Your own activity in this repo is recorded there and becomes data the deck
